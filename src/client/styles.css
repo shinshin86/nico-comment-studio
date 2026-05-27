@@ -1,0 +1,286 @@
+:root {
+  color: #17201a;
+  background: #f6f7f4;
+  font-family:
+    Inter, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.workspace,
+.side {
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.topbar p {
+  margin-top: 8px;
+  color: #667064;
+}
+
+.status {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d5d9cf;
+  background: #fff;
+  color: #445044;
+  font-size: 14px;
+}
+
+.status-running {
+  border-color: #8eb8ff;
+  background: #eef5ff;
+}
+
+.status-done {
+  border-color: #8fcaa3;
+  background: #edf8f0;
+}
+
+.status-failed {
+  border-color: #e6a19b;
+  background: #fff0ee;
+}
+
+.editor,
+.panel {
+  border: 1px solid #d9ddd4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.editor {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  color: #354237;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cfd5ca;
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: #17201a;
+  background: #fbfcfa;
+}
+
+select {
+  min-width: 0;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #526052 50%),
+    linear-gradient(135deg, #526052 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #5f8cff;
+  outline-offset: 1px;
+}
+
+.file-meta {
+  color: #667064;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 20px;
+}
+
+.primary {
+  width: fit-content;
+  min-width: 160px;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: #17201a;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel h2 {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.panel a {
+  color: #245edb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7eae3;
+}
+
+.progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: #4c7cff;
+  transition: width 0.25s ease;
+}
+
+.logs,
+.comments,
+.transcript {
+  max-height: 260px;
+  overflow: auto;
+  color: #3d483f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.logs {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.error {
+  margin-top: 12px;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fff0ee;
+  color: #9d2d22;
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 6px;
+  background: #111;
+}
+
+.comments {
+  display: grid;
+  gap: 6px;
+}
+
+.comments div {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #edf0ea;
+}
+
+.comments span {
+  color: #778175;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
