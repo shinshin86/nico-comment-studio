@@ -4,8 +4,12 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "nico-comment-studio": "./bin/nico-comment-studio.mjs"
+  },
   "scripts": {
     "dev": "node server/index.mjs",
+    "cli": "node bin/nico-comment-studio.mjs",
     "build": "vite build",
     "typecheck": "tsc --noEmit"
   },
